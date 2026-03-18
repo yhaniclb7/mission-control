@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg: oklch(0.09 0 0);
+  --surface: oklch(0.12 0 0);
+  --surface-2: oklch(0.15 0 0);
+  --border: oklch(0.20 0 0);
+  --border-subtle: oklch(0.16 0 0);
+  --text-primary: oklch(0.95 0 0);
+  --text-secondary: oklch(0.70 0 0);
+  --text-muted: oklch(0.45 0 0);
+  --accent-blue: oklch(0.65 0.20 250);
+  --accent-purple: oklch(0.68 0.18 290);
+  --accent-amber: oklch(0.78 0.15 75);
+  --accent-emerald: oklch(0.72 0.17 160);
+  --accent-slate: oklch(0.55 0.03 250);
+  --accent-green: oklch(0.72 0.18 145);
+  --accent-red: oklch(0.65 0.20 25);
+  --accent-stock: oklch(0.65 0.20 210);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.30 0 0);
+}
+
+/* Pulse animation for running state */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 8px 2px oklch(0.72 0.18 145 / 0.3); }
+  50% { box-shadow: 0 0 16px 4px oklch(0.72 0.18 145 / 0.6); }
+}
+
+.pulse-dot {
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+.desk-glow {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* Tab transition */
+.tab-panel {
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Pixel art agent avatar styles */
+.pixel-avatar {
+  image-rendering: pixelated;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Org chart connector lines */
+.org-connector {
+  border-color: var(--border);
+}
